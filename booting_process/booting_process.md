@@ -62,33 +62,33 @@ Lưu ý kỹ thuật: Bit 0 của địa chỉ nạp vào PC luôn luôn bằng 
 [2] boot from system memory
 [3] boot from embedded SRAM
 
-0xFFFFFFFF 
-|               System
-0xE0000000
-|               External Device
-0XA0000000
-|               Exterbal RAM
-0x60000000
-|               Peripheral
-0x40000000
-|               Internal SRAM
-0x20000000
-|               Code
-0x00000000
++-----------------------------------+ 0xFFFFFFFF
+|              System               |
++-----------------------------------+ 0xE0000000
+|          External Device          |
++-----------------------------------+ 0xA0000000
+|           External RAM            |
++-----------------------------------+ 0x60000000
+|            Peripheral             |
++-----------------------------------+ 0x40000000
+|           Internal SRAM           |
++-----------------------------------+ 0x20000000
+|               Code                |
++-----------------------------------+ 0x00000000
 
 
-
-Code        0x1FFFFFFF
-            |                   Option Bytes
-            0x1FFF77FF
-            |                   System Mem(Bootloader)
-            0x1FFF0000
-            |                   Reserved
-            0x080X0000
-            |                   Internal Flash
-            0x08000000
-            |                   Alias to ....
-            0x00000000
+Code Blocks
++-----------------------------------+ 0x1FFFFFFF
+|           Option Bytes            |
++-----------------------------------+ 0x1FFF77FF
+|      System Mem (Bootloader)      |
++-----------------------------------+ 0x1FFF0000
+|             Reserved              |
++-----------------------------------+ 0x080X0000
+|          Internal Flash           |
++-----------------------------------+ 0x08000000
+|   Alias to selected Boot Memory   |
++-----------------------------------+ 0x00000000
 
 **If bootmode == flash mem
 ---->   map 0x08000000 to 0x00000000
