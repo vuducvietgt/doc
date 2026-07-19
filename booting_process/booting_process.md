@@ -5,7 +5,7 @@ Tôi đã tổng hợp và hệ thống hóa toàn bộ thông tin từ các hì
 Dưới đây là nội dung chi tiết được lưu trong file tai_lieu_boot_process.md:
 
 Tài liệu Toàn tập về Quy trình Khởi động (Booting Process) trong Vi điều khiển ARM Cortex-M / STM32
-1. Chuỗi Khởi động Hệ thống (Booting Sequence)
+# 1. Chuỗi Khởi động Hệ thống (Booting Sequence)
 Khi vi điều khiển được cấp nguồn hoặc reset, phần cứng sẽ thực hiện chuỗi khởi động theo 3 bước cố định sau:
 
 Đọc trạng thái các chân BOOT0 và BOOT1: Phần cứng kiểm tra mức điện áp trên các chân cấu hình này để xác định chế độ khởi động (Boot Mode) tương ứng.
@@ -14,7 +14,7 @@ Nạp Con trỏ Ngăn xếp Chính (Fetch Main Stack Pointer - MSP): Hệ thốn
 
 Nạp Bộ đếm Chương trình (Fetch Program Counter - PC): Hệ thống đọc giá trị từ địa chỉ 0x00000004 để khởi tạo cho thanh ghi R15 (PC) (Program Counter). Giá trị này là địa chỉ của hàm xử lý Reset (Reset_Handler). Sau đó, vi điều khiển bắt đầu thực thi mã lệnh từ Reset_Handler(), nơi sẽ gọi đến hàm main().
 
-2. Bảng Vector Ngắt và các Ngoại lệ Hệ thống (Vector Table & System Exceptions)
+# 2. Bảng Vector Ngắt và các Ngoại lệ Hệ thống (Vector Table & System Exceptions)
 Vùng nhớ từ địa chỉ 0x00000000 trở đi chứa bảng Vector biểu diễn địa chỉ của các hàm xử lý ngắt/ngoại lệ hệ thống (System Exceptions):
 
 Thứ tự	Địa chỉ Memory	Nội dung / Hàm xử lý (Handler)	Mô tả chức năng
@@ -48,7 +48,7 @@ Booting Sequence
 [3] Fetch PC from address 0x00000004
 
 
-3. Trạng thái các Thanh ghi (Registers Status) lúc Khởi động
+# 3. Trạng thái các Thanh ghi (Registers Status) lúc Khởi động
 Ví dụ minh họa cụ thể từ bộ nhớ thực tế trong tài liệu:
 
 Tại địa chỉ 0x00000000: Chứa giá trị 0x20001BB0. Giá trị này sẽ được nạp trực tiếp vào thanh ghi R13 (SP) để định nghĩa đỉnh Stack (Initialize MSP).
@@ -57,7 +57,7 @@ Tại địa chỉ 0x00000004: Chứa giá trị địa chỉ của hàm Reset_H
 
 Lưu ý kỹ thuật: Bit 0 của địa chỉ nạp vào PC luôn luôn bằng 1 (ví dụ từ địa chỉ thực tế 0x08000268 đổi thành 0x08000269) nhằm biểu thị vi điều khiển hoạt động ở trạng thái Thumb state (đây là quy định bắt buộc của lõi ARM Cortex-M).
 
-4. Các Chế độ Khởi động (Boot Modes)
+# 4. Các Chế độ Khởi động (Boot Modes)
 [1] boot from main flash memory
 [2] boot from system memory
 [3] boot from embedded SRAM
